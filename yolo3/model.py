@@ -21,7 +21,7 @@ from yolo3.models.yolo3_xception import yolo3_xception_body, yolo3lite_xception_
 from yolo3.models.yolo3_nano import yolo3_nano_body
 from yolo3.models.yolo3_efficientnet import yolo3_efficientnet_body, tiny_yolo3_efficientnet_body, yolo3lite_efficientnet_body, yolo3lite_spp_efficientnet_body, tiny_yolo3lite_efficientnet_body
 from yolo3.models.yolo3_mobilenetv3_large import yolo3_mobilenetv3large_body, yolo3lite_mobilenetv3large_body, tiny_yolo3_mobilenetv3large_body, tiny_yolo3lite_mobilenetv3large_body
-from yolo3.models.yolo3_mobilenetv3_small import yolo3_mobilenetv3small_body, yolo3lite_mobilenetv3small_body, tiny_yolo3_mobilenetv3small_body, tiny_yolo3lite_mobilenetv3small_body, yolo3_ultralite_mobilenetv3small_body, tiny_yolo3_ultralite_mobilenetv3small_body
+from yolo3.models.yolo3_mobilenetv3_small import yolo3_mobilenetv3small_body, yolo3lite_mobilenetv3small_body, tiny_yolo3_mobilenetv3small_body, tiny_yolo3lite_mobilenetv3small_body, yolo3_ultralite_mobilenetv3small_body, tiny_yolo3_ultralite_mobilenetv3small_body, tiny_yolo3_ultralite_mini_mobilenetv3small_body, tiny_yolo3_lite_mini_mobilenetv3small_body
 from yolo3.models.yolo3_peleenet import yolo3_peleenet_body, yolo3lite_peleenet_body, tiny_yolo3_peleenet_body, tiny_yolo3lite_peleenet_body, yolo3_ultralite_peleenet_body, tiny_yolo3_ultralite_peleenet_body
 from yolo3.models.yolo3_ghostnet import yolo3_ghostnet_body, yolo3lite_ghostnet_body, tiny_yolo3_ghostnet_body, tiny_yolo3lite_ghostnet_body, yolo3_ultralite_ghostnet_body, tiny_yolo3_ultralite_ghostnet_body
 #from yolo3.models.yolo3_resnet50 import yolo3_resnet50_body, yolo3lite_resnet50_body, yolo3lite_spp_resnet50_body, tiny_yolo3_resnet50_body, tiny_yolo3lite_resnet50_body
@@ -145,6 +145,8 @@ yolo3_tiny_model_map = {
     'tiny_yolo3_mobilenetv3small': [tiny_yolo3_mobilenetv3small_body, 166, None],
     'tiny_yolo3_mobilenetv3small_lite': [tiny_yolo3lite_mobilenetv3small_body, 166, None],
     'tiny_yolo3_mobilenetv3small_ultralite': [tiny_yolo3_ultralite_mobilenetv3small_body, 166, None],
+    'tiny_yolo3_mobilenetv3small_ultralite_mini': [tiny_yolo3_ultralite_mini_mobilenetv3small_body, 103, None],
+    'tiny_yolo3_mobilenetv3small_lite_mini': [tiny_yolo3_lite_mini_mobilenetv3small_body, 103, None],
 
     'tiny_yolo3_peleenet': [tiny_yolo3_peleenet_body, 366, None],
     'tiny_yolo3_peleenet_lite': [tiny_yolo3lite_peleenet_body, 366, None],

@@ -30,7 +30,7 @@ def YoloDepthwiseConv2D(*args, **kwargs):
 
 
 def CustomBatchNormalization(*args, **kwargs):
-    if tf.__version__ >= '2.2':
+    if False: # tf.__version__ >= '2.2':
         from tensorflow.keras.layers.experimental import SyncBatchNormalization
         BatchNorm = SyncBatchNormalization
     else:

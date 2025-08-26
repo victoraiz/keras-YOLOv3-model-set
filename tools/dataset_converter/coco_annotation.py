@@ -37,7 +37,7 @@ def get_coco_classes(json_path):
     current_id = -1
     for category in categories:
         # category format:
-        # {
+        # {[]
         #  "supercategory": string,
         #  "id": int,
         #  "name": string,

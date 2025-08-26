@@ -8,7 +8,7 @@ import numpy as np
 import tensorflow.keras.backend as K
 #from tensorflow.keras.utils import multi_gpu_model
 from tensorflow.keras.callbacks import TensorBoard, ModelCheckpoint, ReduceLROnPlateau, LearningRateScheduler, EarlyStopping, TerminateOnNaN, LambdaCallback
-from tensorflow_model_optimization.sparsity import keras as sparsity
+# from tensorflow_model_optimization.sparsity import keras as sparsity
 
 from yolo5.model import get_yolo5_train_model
 from yolo5.data import yolo5_data_generator_wrapper, Yolo5DataGenerator
@@ -30,7 +30,7 @@ optimize_tf_gpu(tf, K)
 
 
 def main(args):
-    log_dir = os.path.join('logs', '000')
+    log_dir = os.path.join('logs', args.model_type, '000')
     class_names = get_classes(args.classes_path)
     num_classes = len(class_names)
 
@@ -181,8 +181,8 @@ def main(args):
             epochs=epochs,
             initial_epoch=initial_epoch,
             #verbose=1,
-            workers=1,
-            use_multiprocessing=False,
+            workers=8,
+            use_multiprocessing=True,
             max_queue_size=10,
             callbacks=callbacks)
 
@@ -238,8 +238,8 @@ def main(args):
         epochs=args.total_epoch,
         initial_epoch=epochs,
         #verbose=1,
-        workers=1,
-        use_multiprocessing=False,
+        workers=8,
+        use_multiprocessing=True,
         max_queue_size=10,
         callbacks=callbacks)
 
