@@ -748,7 +748,7 @@ def generate_rec_prec_html(mrec, mprec, scores, class_name, ap):
 
     # prepare plot figure
     plt_title = 'class: ' + class_name + ' AP = {}%'.format(ap*100)
-    plt = bokeh_plotting.figure(plot_height=200 ,plot_width=200, tools="", toolbar_location=None,
+    plt = bokeh_plotting.figure(height=200 ,width=200, tools="", toolbar_location=None,
                title=plt_title, sizing_mode="scale_width")
     plt.background_fill_color = "#f5f5f5"
     plt.grid.grid_line_color = "white"

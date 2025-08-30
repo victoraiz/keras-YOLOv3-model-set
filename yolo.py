@@ -40,7 +40,7 @@ default_config = {
         "pruning_model": False,
         "anchors_path": os.path.join('configs', 'tiny_yolo3_anchors.txt'),
         "classes_path": os.path.join('configs', 'coco_classes.txt'),
-        "score" : 0.1,
+        "score" : 0.1, # 0.005
         "iou" : 0.4,
         "model_input_shape" : (416, 416),
         "elim_grid_sense": False,
@@ -309,17 +309,11 @@ def detect_video(yolo, video_path, output_path=""):
     cv2.destroyAllWindows()
 
 
-def detect_img(yolo):
-    while True:
-        img = input('Input image filename:')
-        try:
-            image = Image.open(img).convert('RGB')
-        except:
-            print('Open Error! Try again!')
-            continue
-        else:
-            r_image, _, _, _ = yolo.detect_image(image)
-            r_image.show()
+def detect_img(yolo, img: str):
+    image = Image.open(img).convert('RGB')
+    r_image, _, _, _ = yolo.detect_image(image)
+    #r_image.show()
+    r_image.save(os.path.expanduser('~/temp/test.jpg'))
 
 
 def main():
@@ -370,7 +364,7 @@ def main():
         #help='Number of GPU to use, default ' + str(YOLO.get_defaults("gpu_num"))
     #)
     parser.add_argument(
-        '--image', default=False, action="store_true",
+        '--image', default=None, type=str,
         help='Image detection mode, will ignore all positional arguments'
     )
     '''
@@ -426,7 +420,7 @@ def main():
         print("Image detection mode")
         if "input" in args:
             print(" Ignoring remaining command line arguments: " + args.input + "," + args.output)
-        detect_img(yolo)
+        detect_img(yolo, args.image)
     elif "input" in args:
         detect_video(yolo, args.input, args.output)
     else:
